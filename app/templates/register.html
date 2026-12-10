@@ -1,0 +1,17 @@
+{% extends 'base.html' %}{% import '_form.html' as f with context %}
+{% block title %}Create an account{% endblock %}{% block width %}narrow{% endblock %}
+{% block content %}
+<h1>Create a patient account</h1>
+<p class="lead">Doctors get their accounts from the hospital administrator.</p>
+{{ f.problems(errors) }}
+<form method="post" class="stack">
+  {{ f.csrf() }}
+  {{ f.field('full_name', 'Full name', autocomplete='name', maxlength=80) }}
+  {{ f.field('username', 'Username', autocomplete='username', maxlength=30) }}
+  {{ f.field('email', 'Email', 'email', 'email', maxlength=254) }}
+  {{ f.field('password', 'Password', 'password', 'new-password', f.password_hint, 128) }}
+  {{ f.field('confirm', 'Repeat password', 'password', 'new-password', maxlength=128) }}
+  <button>Create account</button>
+</form>
+<p class="after">Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+{% endblock %}

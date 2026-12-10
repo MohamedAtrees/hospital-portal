@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% import '_form.html' as f with context %}
+{% block title %}Write report{% endblock %}{% block width %}narrow{% endblock %}
+{% block content %}
+<h1>Write report</h1>
+<p class="lead">{{ appointment.patient }}, {{ appointment.date }} at {{ appointment.time }}. Reason: {{ appointment.reason }}</p>
+{{ f.problems(errors) }}
+<form method="post" class="stack">
+  {{ f.csrf() }}
+  {{ f.field('title', 'Title') }}
+  {{ f.area('diagnosis', 'Diagnosis') }}
+  {{ f.area('treatment', 'Treatment plan') }}
+  <button>Save report</button>
+</form>
+{% endblock %}

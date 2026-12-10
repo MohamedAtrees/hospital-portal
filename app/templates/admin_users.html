@@ -1,0 +1,35 @@
+{% extends 'base.html' %}{% import '_form.html' as f with context %}
+{% block title %}Accounts{% endblock %}
+{% block content %}
+<div class="heading">
+  <h1>Accounts</h1>
+  <form class="search" method="get" role="search">
+    <label class="sr" for="q">Name or username</label>
+    <input id="q" name="q" type="search" placeholder="Name or username" value="{{ search }}" maxlength="80">
+    <button class="quiet">Search</button>
+  </form>
+</div>
+{% if users %}
+<div class="table-wrap"><table>
+  <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th><span class="sr">Action</span></th></tr></thead>
+  <tbody>
+  {% for u in users %}
+  <tr>
+    <td>{{ u.full_name }}<br><span class="muted">{{ u.username }}</span></td>
+    <td class="text">{{ u.email }}</td>
+    <td>{{ u.role|capitalize }}{% if u.specialty %}<br><span class="muted">{{ u.specialty }}</span>{% endif %}</td>
+    <td>{% if not u.is_active %}<span class="status cancelled">disabled</span>{% elif u.locked %}<span class="status locked">locked</span>{% else %}<span class="status completed">active</span>{% endif %}</td>
+    <td class="action">
+      {% if u.locked %}
+      <form method="post" action="{{ url_for('admin.unlock', user_id=u.id) }}">{{ f.csrf() }}<button class="quiet">Unlock</button></form>
+      {% endif %}
+      {% if u.id != g.user.id %}
+      <form method="post" action="{{ url_for('admin.toggle_active', user_id=u.id) }}">{{ f.csrf() }}<button class="quiet">{{ 'Disable' if u.is_active else 'Enable' }}</button></form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}<p class="empty">No account matches “{{ search }}”.</p>{% endif %}
+{% endblock %}

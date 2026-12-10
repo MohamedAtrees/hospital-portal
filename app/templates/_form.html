@@ -1,0 +1,29 @@
+{% macro csrf() %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endmacro %}
+
+{% macro problems(errors) %}
+{% if errors %}
+<div class="notice error" role="alert">
+  {% if errors|length == 1 %}{{ errors[0] }}{% else %}
+  <ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+</div>
+{% endif %}
+{% endmacro %}
+
+{% macro field(name, label, type='text', autocomplete='off', hint='', maxlength=100) %}
+<div class="field">
+  <label for="{{ name }}">{{ label }}</label>
+  <input id="{{ name }}" name="{{ name }}" type="{{ type }}" autocomplete="{{ autocomplete }}" maxlength="{{ maxlength }}" required
+    {%- if type != 'password' %} value="{{ request.form.get(name, '') }}"{% endif %}
+    {%- if hint %} aria-describedby="{{ name }}-hint"{% endif %}>
+  {% if hint %}<small id="{{ name }}-hint">{{ hint }}</small>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro area(name, label, rows=4, maxlength=2000) %}
+<div class="field">
+  <label for="{{ name }}">{{ label }}</label>
+  <textarea id="{{ name }}" name="{{ name }}" rows="{{ rows }}" maxlength="{{ maxlength }}" required>{{ request.form.get(name, '') }}</textarea>
+</div>
+{% endmacro %}
+
+{% set password_hint = 'At least 10 characters, with upper and lower case, a number and a symbol.' %}

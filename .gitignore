@@ -1,0 +1,10 @@
+# Private files created on each computer: database, keys, demo passwords
+instance/
+*.db
+*.pem
+.env
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/

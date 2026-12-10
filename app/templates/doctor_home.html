@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}My schedule{% endblock %}
+{% block content %}
+<div class="heading">
+  <h1>My schedule</h1>
+  <form class="search" method="get" role="search">
+    <label class="sr" for="q">Patient name</label>
+    <input id="q" name="q" type="search" placeholder="Patient name" value="{{ search }}" maxlength="80">
+    <button class="quiet">Search</button>
+  </form>
+</div>
+{% if appointments %}
+<div class="table-wrap"><table>
+  <thead><tr><th>Date</th><th>Patient</th><th>Reason</th><th>Status</th><th><span class="sr">Action</span></th></tr></thead>
+  <tbody>
+  {% for a in appointments %}
+  <tr>
+    <td class="num">{{ a.date }}<br><span class="muted">{{ a.time }}</span></td>
+    <td>{{ a.patient }}</td>
+    <td class="text">{{ a.reason }}</td>
+    <td><span class="status {{ a.status }}">{{ a.status }}</span></td>
+    <td class="action">
+      {% if a.report_id %}<a href="{{ url_for('doctor.report', report_id=a.report_id) }}">Read report</a>
+      {% elif a.status == 'booked' and a.date <= today %}<a href="{{ url_for('doctor.write_report', appointment_id=a.id) }}">Write report</a>{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% elif search %}
+<p class="empty">No patient on your schedule matches “{{ search }}”.</p>
+{% else %}
+<p class="empty">No appointments yet. Visits booked with you appear here.</p>
+{% endif %}
+{% endblock %}

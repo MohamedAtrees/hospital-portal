@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% import '_form.html' as f with context %}
+{% block title %}Add a doctor{% endblock %}{% block width %}narrow{% endblock %}
+{% block content %}
+<h1>Add a doctor</h1>
+<p class="lead">The doctor must replace this temporary password at first sign in.</p>
+{{ f.problems(errors) }}
+<form method="post" class="stack">
+  {{ f.csrf() }}
+  {{ f.field('full_name', 'Full name', maxlength=80) }}
+  {{ f.field('specialty', 'Specialty', maxlength=60) }}
+  {{ f.field('username', 'Username', maxlength=30) }}
+  {{ f.field('email', 'Email', 'email', maxlength=254) }}
+  {{ f.field('password', 'Temporary password', 'password', 'new-password', f.password_hint, 128) }}
+  <button>Create account</button>
+</form>
+{% endblock %}

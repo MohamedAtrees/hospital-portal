@@ -1,0 +1,35 @@
+{% extends 'base.html' %}{% import '_form.html' as f with context %}
+{% block title %}My appointments{% endblock %}
+{% block content %}
+<div class="heading">
+  <h1>My appointments</h1>
+  <a class="button" href="{{ url_for('patient.book') }}">Book a visit</a>
+</div>
+{% if appointments %}
+<div class="table-wrap"><table>
+  <thead><tr><th>Date</th><th>Doctor</th><th>Reason</th><th>Status</th><th><span class="sr">Action</span></th></tr></thead>
+  <tbody>
+  {% for a in appointments %}
+  <tr>
+    <td class="num">{{ a.date }}<br><span class="muted">{{ a.time }}</span></td>
+    <td>{{ a.doctor }}<br><span class="muted">{{ a.specialty }}</span></td>
+    <td class="text">{{ a.reason }}</td>
+    <td><span class="status {{ a.status }}">{{ a.status }}</span></td>
+    <td class="action">
+      {% if a.report_id %}<a href="{{ url_for('patient.report', report_id=a.report_id) }}">Read report</a>
+      {% elif a.status == 'booked' %}
+      <details><summary>Cancel</summary>
+        <form method="post" action="{{ url_for('patient.cancel', appointment_id=a.id) }}">
+          {{ f.csrf() }}<button class="danger">Cancel this visit</button>
+        </form>
+      </details>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}
+<p class="empty">You have no appointments yet. Book a visit to see it here.</p>
+{% endif %}
+{% endblock %}
